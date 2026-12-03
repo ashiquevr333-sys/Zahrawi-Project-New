@@ -1,11 +1,34 @@
-<div align="center">
+# Zahrawi Submission Portal
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Assignment and project submission, curriculum reference, and guide evaluation portal for the **Zahrawi Teacher Development Programme (2025–2028)**.
 
-  <h1>Built with AI Studio</h2>
+## Publish on GitHub Pages
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+1. Create a new repository on GitHub and push all files in this folder to the `main` branch:
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial Zahrawi Submission Portal"
+   git branch -M main
+   git remote add origin https://github.com/<your-username>/<your-repo>.git
+   git push -u origin main
+   ```
 
-</div>
+2. Open your repository on GitHub and go to **Settings → Pages**.
+3. Under **Build and deployment → Source**, choose **GitHub Actions**.
+4. GitHub Actions will automatically run `.github/workflows/deploy.yml`, build the app, and publish your live site URL (`https://<your-username>.github.io/<your-repo>/`).
+
+## Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+## Production Build
+
+```bash
+npm run lint
+npm run build
+```

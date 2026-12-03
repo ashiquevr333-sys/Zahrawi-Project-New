@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zahrawi Submission Portal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#080c16;--side:#0a0f1d;--card:#0f1524;--card2:#131b2f;--tx:#f2f4f8;--mu:#97a0b3;--ac:#f0568a;--ac2:#f59e0b;--bd:#1f2740;--ok:#4ade80;--bad:#ff8a80;--wn:#fbbf24;--bl:#60a5fa;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#f6f4f1;--side:#fff;--card:#fff;--card2:#faf8f5;--tx:#1d1a17;--mu:#6b6560;--bd:#e5dfd8;--ok:#15803d;--bad:#b3261e;--wn:#a16207;--bl:#1d4ed8;color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{display:flex;min-height:100vh}
+aside{width:220px;background:var(--side);border-right:1px solid var(--bd);padding:16px 12px;position:sticky;top:0;height:100vh;flex:none}
+.logo{font-weight:800;font-size:22px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 8px}
+.logo small{display:block;font-size:10px;letter-spacing:.12em;color:var(--mu);-webkit-text-fill-color:var(--mu)}
+nav{margin-top:22px;display:grid;gap:4px}
+nav a{display:flex;gap:10px;align-items:center;padding:10px;border-radius:10px;color:var(--mu);font-weight:600}
+nav a.on{background:linear-gradient(90deg,rgba(240,86,138,.18),rgba(245,158,11,.10));color:var(--tx);border:1px solid rgba(240,86,138,.35)}
+.col{flex:1;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid var(--bd);gap:10px}
+.crumb{color:var(--mu);font-size:13px}.crumb em{color:var(--ac);font-style:normal}
+.me{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px}
+.av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;color:#fff;font-size:13px}
+main{max-width:980px;padding:20px;margin:auto}
+h1{margin:0;font-size:24px}.sub{color:var(--mu);margin:2px 0 16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.st{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px}
+.st b{display:block;font-size:22px}.st span{color:var(--mu);font-size:12px}
+.bar{height:8px;border-radius:9px;background:var(--bd);margin:14px 0;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .5s}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.chips button{background:var(--card);border:1px solid var(--bd);color:var(--mu);padding:6px 13px;border-radius:99px;cursor:pointer;font-size:13px}
+.chips button.on{background:linear-gradient(90deg,var(--ac),var(--ac2));border-color:transparent;color:#fff;font-weight:700}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:10px 0}
+.hd{display:flex;gap:12px;align-items:flex-start}
+.ic{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--card2);border:1px solid var(--bd);color:var(--ac)}
+.ic.p{color:var(--bl)}
+.t{font-weight:700;font-size:15px}.m{color:var(--mu);font-size:12.5px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.pill{font-size:11.5px;padding:2px 9px;border-radius:99px;border:1px solid var(--bd);color:var(--mu)}
+.pill.warn{color:var(--wn);border-color:var(--wn)}.pill.bad{color:var(--bad);border-color:var(--bad)}.pill.ok{color:var(--ok);border-color:var(--ok)}
+.badge{margin-left:auto;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap;border:1px solid var(--bd)}
+.s-Pending,.s-Overdue{color:var(--mu)}.s-Overdue{color:var(--bad)}.s-Submitted{color:var(--bl)}.s-Late{color:var(--wn)}.s-Evaluated{color:var(--ok)}.s-U{color:var(--bad)}
+.dz{margin-top:12px;border:1.5px dashed var(--bd);border-radius:12px;padding:14px;text-align:center;color:var(--mu);cursor:pointer;transition:.15s}
+.dz:hover,.dz.over{border-color:var(--ac);background:rgba(240,86,138,.06);color:var(--tx)}
+.dz.has{border-style:solid;border-color:var(--ac);color:var(--tx)}
+.dz input{display:none}
+.act{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.btn{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:13.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.gh{background:none;border:1px solid var(--bd);color:var(--tx);border-radius:10px;padding:7px 12px;cursor:pointer;font-size:13px}
+.done{margin-top:10px;background:var(--card2);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;font-size:13px}
+.done a{color:var(--ac);font-weight:600}
+input[type=text],input[type=number],input[type=date],textarea,select{width:100%;padding:9px 11px;border:1px solid var(--bd);border-radius:10px;background:var(--card2);color:var(--tx);font:inherit}
+label{display:block;font-size:12px;color:var(--mu);margin:10px 0 4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--card2);border:1px solid var(--bd);padding:10px 16px;border-radius:12px;z-index:20;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.msg{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin:10px 0}
+.hide{display:none!important}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:9px 10px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap;font-size:13px}th{color:var(--mu);font-weight:600}
+.tk{display:flex;gap:16px;flex-wrap:wrap}.ck{display:flex;gap:6px;align-items:center;margin:0;color:var(--tx);font-size:13px}.ck input{width:auto}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+a{text-decoration:none}
+.dt{margin-top:10px;background:var(--card2);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}.dt summary{cursor:pointer;font-weight:700;color:var(--ac)}.dt h4{margin:12px 0 4px;font-size:13px}.dt ul,.dt ol{margin:4px 0 0;padding-left:20px;color:var(--mu)}.dt p{margin:4px 0;color:var(--mu)}h2.sec{margin:22px 0 2px;font-size:17px}h2.sec small{color:var(--mu);font-weight:500;font-size:12.5px;margin-left:6px}
+.res{margin-top:10px;border:1px solid var(--ok);border-radius:12px;padding:10px 12px;background:var(--card2)}.res.wait{border-color:var(--wn);color:var(--wn);font-weight:600}.rs{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:6px}.big{display:block;font-size:26px;line-height:1.2;font-weight:800}.big small{font-size:13px;color:var(--mu);font-weight:500}.rm{margin-top:8px;padding-top:8px;border-top:1px dashed var(--bd)}
+@media(max-width:760px){aside{display:none}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.badge{margin-left:0}}
+</style></head><body>
+<div class="app">
+<aside><div class="logo">ZeeQue<small>HQ ADMIN PORTAL</small></div>
+<nav><a>🏠 Home</a><a>📚 Sessions</a><a class="on">📝 Assignments</a><a>✅ My tasks</a></nav></aside>
+<div class="col">
+<div class="top"><div class="crumb">Dashboard › Trainee › <em>Assignments</em></div><div class="me"><div class="av" id="av">Z</div><span id="who">Trainee</span></div></div>
+<main>
+<h1>Assignments &amp; Projects</h1>
+<p class="sub">Zahrawi Teacher Development Programme 2025–’28 · Upload each task as a <b>PDF</b>. Once you submit, it is final. If you need to submit again, ask your guide to unlock it.</p>
+<div class="tabs"><button class="chips-b gh" id="tS">My submissions</button><button class="gh hide" id="tA">Guide / Admin</button><button class="gh hide" id="tE">✅ Evaluate</button></div>
+<div id="note" class="msg">Loading…</div>
+
+<section id="stu" class="hide">
+ <div class="card" id="mydet"><div class="t">👤 My details</div><div class="m">Fill once before your first submission. Your guide can see these.</div><div class="grid2"><div><label>Student name</label><input type="text" id="dn"></div><div><label>Admission number</label><input type="text" id="da"></div><div><label>Batch number</label><input type="text" id="dbt"></div><div><label>Year</label><input type="text" id="dy" placeholder="e.g. 2026"></div></div><div class="act"><button class="btn" id="dsv">Save my details</button><span class="m" id="dst"></span></div></div>
+ <div class="stats">
+  <div class="st"><b id="s1">0/16</b><span>Submitted</span></div>
+  <div class="st"><b id="s2">0</b><span>Evaluated</span></div>
+  <div class="st"><b id="s3">0</b><span>Awaiting evaluation</span></div>
+  <div class="st"><b id="s4">–</b><span>Next due</span></div>
+ </div>
+ <div class="bar"><i id="pb" style="width:0"></i></div>
+ <div class="chips" id="chips"></div>
+ <div id="list"></div>
+</section>
+
+<section id="adm" class="hide">
+ <div class="stats"><div class="st"><b id="a1">0</b><span>Submissions</span></div><div class="st"><b id="a2">0</b><span>To evaluate</span></div><div class="st"><b id="a3">0</b><span>Late</span></div><div class="st"><b id="a4">0</b><span>Students</span></div></div>
+ <div class="grid2" style="margin-top:12px"><input type="text" id="q" placeholder="Search name or admission no.…"><select id="fl"><option value="all">All</option><option value="todo">To evaluate</option><option value="done">Evaluated</option><option value="late">Late</option></select></div>
+ <div style="margin-top:10px"><select id="bf"><option value="all">All batches</option></select><datalist id="bl"></datalist></div>
+ <div class="act"><button class="gh" id="ex">⬇️ Export CSV</button></div>
+ <div id="tb"></div>
+ <div id="rev" class="card hide"></div>
+ <h2 class="sec">➕ Add project / assignment <small>Students see it immediately</small></h2>
+ <div class="card" id="addc">
+  <div class="grid2"><div><label>Type</label><select id="nt"><option value="p">Project</option><option value="a">Assignment</option></select></div><div><label>Max marks</label><input type="number" id="nm" min="1" value="10"></div></div>
+  <label>Title</label><input type="text" id="nn" placeholder="e.g. Lesson plan on shapes for LKG">
+  <div class="grid2"><div><label>Guide (evaluator)</label><input type="text" id="ng"></div><div><label>Due date</label><input type="date" id="nd"></div></div>
+  <label>Instructions / brief (optional)</label><textarea id="nb" rows="4" placeholder="What students should do, word limit, grading criteria…"></textarea>
+  <label>Show to students (tick)</label><div class="tk"><label class="ck"><input type="checkbox" id="tk_g" checked> Guide name</label><label class="ck"><input type="checkbox" id="tk_d" checked> Due date</label><label class="ck"><input type="checkbox" id="tk_m" checked> Marks</label><label class="ck"><input type="checkbox" id="tk_b" checked> Instructions</label></div>
+  <label>Students can also upload (tick)</label><div class="tk"><label class="ck"><input type="checkbox" id="tk_v"> Video</label></div>
+  <div class="act"><button class="btn" id="nadd">➕ Add</button><span class="m" id="nmsg"></span></div>
+  <div id="cl_list"></div>
+ </div>
+</section>
+<section id="evs" class="hide"><h2 class="sec" style="margin-top:0">✅ Evaluate submissions <small>Marks → grade comes automatically → remarks → Submit</small></h2>
+ <div class="grid2"><input type="text" id="eq" placeholder="Search name or admission no.…"><select id="ef"><option value="todo">To evaluate</option><option value="done">Evaluated</option><option value="all">All</option></select></div>
+ <div id="evl"></div></section>
+</main></div></div>
+<div id="toast" class="toast hide"></div>
+<script>
+const T=[];
+[["Understanding ECCE: Observations of Children in Multiple Settings","Rubeena","2026-12-31"],["Impact of play-based learning on Early Childhood Development","Mahsooma","2027-03-30"],["Developing communication skills in English","Farha","2027-12-31"],["Memorising Quran: last Juzu’ with Thajweed","Ummu Salma","2029-01-30"]].forEach((p,i)=>T.push({id:"p"+(i+1),type:"p",k:"Project "+(i+1),no:"P"+(i+1),n:p[0],g:p[1],d:p[2],max:20}));
+[["Maslow’s hierarchy of needs","Hameeda","2026-11-30"],["Howard Gardner’s Multiple Intelligence Theory","Sabira","2027-02-28"],["30-minute lesson plan: subtraction in preschool","Nisamol","2027-05-31"],["Graphic reading with illustrative examples","Rahila","2027-07-30"],["Common errors in reciting Surah Al-Fathiha","Salima","2027-09-30"],["Prepositions in, at, on (time and place)","Thahleela","2028-02-28"],["What would you do if a 4-year-old girl passes urine in the classroom?","Safura","2028-04-30"],["Constructivism vs behaviourism","Shifana","2028-06-30"],["Vegetable day activity for LZQ students","Ashifa","2028-08-30"],["Factors influencing a child’s development (first 5 years)","Thafseena","2028-10-30"],["What makes a great teacher?","Zainaba","2028-11-30"],["Self-appraisal as an early childhood care provider","Rubeena","2028-12-31"]].forEach((a,i)=>T.push({id:"a"+(i+1),type:"a",k:"Assignment "+(i+1),no:"A"+(i+1),n:a[0],g:a[1],d:a[2],max:10}));
+const FQ=["What are the needs of a child? Discuss Abraham Maslow’s hierarchy of needs Theory.","Discuss Howard Gardner’s Multiple Intelligence Theory.","Prepare a lesson plan for 30-minutes to teach subtraction in preschool.","Explain the idea of graphic reading with illustrative examples.","Write a note on the common errors that may occur while reciting Surah Al-Fathiha.","Discuss the use of the prepositions in, at and on for time and place with suitable examples.","What would you do if a 4-year-old girl passes urine in the classroom? Answer in a paragraph.","How constructivism is different from behaviourism?","Prepare an activity for vegetable day for LZQ students.","What factors most influence a child’s development in the first five years of life?","What makes a great teacher and how can they balance being a role model, friend and educator while continuously learning and inspiring their students?","Write a self-appraisal of your performance as an early childhood care provider."];
+const PD={
+p1:`<h4>Objectives</h4><ol><li>Observe children in natural settings</li><li>Document development of children in 5 domains</li><li>Reflect on your understanding about children’s development</li></ol>
+<h4>Part 1 – Observe</h4><ol><li>Select any five children of different ages in the age group 3–6 years</li><li>Observe each child for 60 minutes</li><li>Observe for 10 minutes at a stretch</li><li>Observe them in different contexts (playing alone or with others, conversing with parents, watching mobile/TV etc.) and different settings (home, park, playground, classroom etc.)</li></ol>
+<h4>Part 2 – Notes</h4><ol><li>Note the characteristics the child is showing in the five domains</li><li>Be specific (what the child is saying, how the child is playing etc.)</li></ol>
+<h4>Part 3 – Documenting (to be submitted)</h4><p>Write a profile of five children based on your notes, separate for each child. Include age, gender, settings in which observed, and the characteristics in the five domains.</p>
+<h4>Part 4 – Reflection (to be submitted)</h4><ol><li>Do they indicate age characteristics? What probable factors must be influencing?</li><li>Can you see differences in development with different ages? Give one example.</li><li>Can you see interlinkages in the domains? Give one example.</li></ol>
+<h4>Word limit</h4><p>1500 words (maximum 2000) for report and reflections.</p>
+<h4>Grading criteria</h4><ul><li>Specificity of observations</li><li>Reflecting on the observations</li><li>Evidence of personal examples / classroom discussions</li><li>Adhering to word limit</li></ul>`,
+p2:`<h4>Objectives</h4><ol><li>Investigate the effectiveness of play-based learning in enhancing cognitive development among young children</li><li>Explore the social and emotional benefits of play-based learning</li><li>Provide insights into how play-based learning can be integrated into Early Childhood Education curricula</li></ol>
+<h4>Part 1 – Research</h4><ol><li>Identify relevant academic websites and books</li><li>Search using keywords such as play-based learning, cognitive development, social-emotional learning</li><li>Discuss with senior practicing teachers the impact of play-based learning</li></ol>
+<h4>Part 2 – Practice</h4><ol><li>Document different types of play-based learning activities being used</li><li>Put into practice five activities from <i>ZeeQue Creative Kids: A Symphony of Learning Through Play</i> (ZeeQue Publication, 2024)</li><li>Observe children’s engagement, behaviour and developmental milestones during these activities</li><li>Record the process and response of the activities</li></ol>
+<h4>Part 3 – Documenting (to be submitted)</h4><p>Write an essay on the impact of play-based learning on Early Childhood Development.</p>
+<h4>Part 4 – Reflection (to be submitted)</h4><ol><li>How did you feel when you conducted these activities?</li><li>How did you ensure children’s active participation in the activity?</li><li>How did you organize the classroom to make it play-based?</li></ol>
+<h4>Word limit</h4><p>1200 words (maximum 1500).</p>
+<h4>Grading criteria</h4><ul><li>Clarity of thoughts and ideas</li><li>Specificity of observations</li><li>Practical relevance of findings</li></ul>`,
+p3:`<h4>Objectives</h4><ol><li>To develop English language competency</li><li>To give exposure to practical classroom processing of the language</li><li>To develop reading and writing skills</li></ol>
+<h4>Part 1 – Study</h4><ol><li>Identify relevant academic websites and books</li><li>Search using keywords related to English language learning</li><li>Study the uses of different tense forms using authentic examples from relevant sources</li></ol>
+<h4>Part 2 – Tasks</h4><ol><li>Identify 10 different classroom functions and the appropriate phrases and expressions used in such contexts</li><li>Prepare a table using these phrases and expressions</li><li>Write the script of classroom interactions in the light of the table</li><li>Translate one Malayalam/Kannada short story by a well-known writer into English</li><li>Develop a story in English in which all tense forms are meaningfully used in appropriate contexts</li></ol>
+<h4>Part 3 – Video</h4><ol><li>Record a 5-minute video of your class / an activity / a game (upload in the video field)</li></ol>
+<h4>Grading criteria</h4><ul><li>Quality of writing / video / presentation</li><li>Time-bound submissions</li><li>Accuracy of language</li></ul>`,
+p4:`<h4>Objectives</h4><ol><li>Enable the candidates to learn the last Juzu’ of the Quran by heart</li><li>Help the candidates master reciting the Quran in accordance with Thajweed rules</li></ol>
+<h4>Part 1</h4><ol><li>Identify authentic sources and audio-visual aids for studying</li><li>Seek the assistance of mentors</li><li>Recite to the mentor and make sure your recitation is correct</li></ol>
+<h4>Part 2</h4><ol><li>Learn the rules of reciting Quran and practice</li><li>Memorise chapters of the last Juzu’</li><li>Revise as many times as possible</li></ol>
+<h4>Part 3 – Documenting (to be submitted)</h4><p>Write a journal of your learning process and procedure.</p>
+<h4>Part 4 – Reflection (to be submitted)</h4><ol><li>How did you learn? Share your learning experience in 700 words.</li></ol>
+<h4>Grading criteria</h4><ul><li>Ability to quote from any part of the last Juzu’</li><li>Ability to recite Quran following the Tajweed rules</li></ul>`};
+T.forEach(t=>{if(t.type==="a")t.n=FQ[+t.id.slice(1)-1];else t.det=PD[t.id]});
+const cnt=ty=>T.filter(x=>x.type===ty).length,tot=ty=>T.filter(x=>x.type===ty).reduce((a,x)=>a+(+x.max||0),0),allMax=()=>T.reduce((a,x)=>a+(+x.max||0),0)||1;
+const hdr=(t,L)=>L.find(x=>x.type===t.type)===t?(t.type==="p"?`<h2 class="sec">Projects <small>${cnt("p")} projects · ${tot("p")} marks total</small></h2>`:`<h2 class="sec">Assignments <small>${cnt("a")} assignments · ${tot("a")} marks total</small></h2>`):"";
+const BASE=T.slice();let CUS=[];
+function rebuildT(){const ct={p:0,a:0};BASE.forEach(b=>ct[b.type]=Math.max(ct[b.type],+b.no.slice(1)));
+ const cs=CUS.slice().sort((x,y)=>(x.at||"").localeCompare(y.at||"")).map(c=>{ct[c.type]++;const n=ct[c.type];
+  return {id:c.id,type:c.type,k:(c.type==="p"?"Project ":"Assignment ")+n,no:(c.type==="p"?"P":"A")+n,n:c.n,g:c.g||"Guide",d:c.d,max:+c.max||10,custom:1,sh:c.sh||{},vid:!!c.vid,det:c.b&&!(c.sh&&c.sh.b===false)?c.b.split(/\n+/).map(l=>"<p>"+l.replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]))+"</p>").join(""):""}});
+ const all=BASE.concat(cs);T.length=0;all.filter(x=>x.type==="p").concat(all.filter(x=>x.type==="a")).forEach(x=>T.push(x))}
+const $=id=>document.getElementById(id);
+let confirmId=null,myName="Student",db=null,assets=null,user=null,uid=null,isAdmin=false,mine={},all={},sel={},busy={},filter="all",review=null;
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const due=t=>new Date(t.d+"T23:59:59");
+const fmt=t=>due(t).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+const days=t=>Math.ceil((due(t)-new Date())/864e5);
+function toast(m){const e=$("toast");e.textContent=m;e.classList.remove("hide");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.add("hide"),3500)}
+function status(t,s){if(!s)return days(t)<0?"Overdue":"Pending";if(s.grade==="U")return"U";if(s.marks!=null)return"Evaluated";return s.late?"Late":"Submitted"}
+function dueTxtOld(t,s){if(s)return"";const d=days(t);return d<0?`<span class="pill bad">Overdue by ${-d} day${-d>1?"s":""}</span>`:d<=14?`<span class="pill warn">${d} day${d!==1?"s":""} left</span>`:""}
+function showTab(a){const m=a==="e"?"e":a?"a":"s";$("stu").classList.toggle("hide",m!=="s");$("adm").classList.toggle("hide",m!=="a");$("evs").classList.toggle("hide",m!=="e");$("tS").style.borderColor=m==="s"?"var(--ac)":"";$("tA").style.borderColor=m==="a"?"var(--ac)":"";$("tE").style.borderColor=m==="e"?"var(--ac)":"";if(m==="e")renderEv()}
+$("tS").onclick=()=>showTab(false);$("tA").onclick=()=>showTab(true);$("tE").onclick=()=>showTab("e");
+
+function stats(){
+ const subs=T.filter(t=>mine[t.id]),ev=subs.filter(t=>mine[t.id].marks!=null||mine[t.id].grade==="U");
+ const mk=T.reduce((a,t)=>a+(mine[t.id]&&mine[t.id].marks!=null?+mine[t.id].marks:0),0);
+ const nx=T.filter(t=>!mine[t.id]&&days(t)>=0).sort((a,b)=>due(a)-due(b))[0];
+ $("s1").textContent=subs.length+"/"+T.length;$("s2").textContent=ev.length;$("s3").textContent=subs.length-ev.length;
+ $("s4").textContent=nx?nx.k+" · "+(()=>{const x=Math.round((new Date(nx.d+"T00:00:00")-new Date(new Date().toDateString()))/864e5);return x===0?"today":x+" days"})():"–";$("pb").style.width=(subs.length/T.length*100)+"%";
+}
+const getF=()=>[["all","All"],["p","Projects ("+cnt("p")+")"],["a","Assignments ("+cnt("a")+")"],["pending","Pending"],["done","Submitted"]];
+function renderStu(){
+ stats();
+ $("chips").innerHTML=getF().map(f=>`<button data-f="${f[0]}" class="${filter===f[0]?"on":""}">${f[1]}</button>`).join("");
+ $("chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.f;renderStu()});
+ const L=T.filter(t=>filter==="all"||filter===t.type||(filter==="pending"&&!mine[t.id])||(filter==="done"&&mine[t.id]));
+ $("list").innerHTML=L.map(t=>{const s=mine[t.id],st=status(t,s),locked=s&&!s.unlocked,f=sel[t.id];
+  return `${hdr(t,L)}<div class="card" id="c_${t.id}"><div class="hd"><div class="ic ${t.type}">${t.no}</div><div style="min-width:0"><div class="t">${esc(t.n)}</div>
+  <div class="meta"><span class="pill">${t.k}</span>${t.sh&&t.sh.g===false?"":`<span class="pill">Guide: ${t.g}</span>`}${t.sh&&t.sh.d===false?"":`<span class="pill">Due ${fmt(t)}</span>`}${t.sh&&t.sh.m===false?"":`<span class="pill">${t.max} marks</span>`}${t.sh&&t.sh.d===false?"":dueTxt(t,s)}</div></div>
+  <span class="badge s-${st}">${{U:"U grade",Pending:"Not submitted",Submitted:"Awaiting evaluation",Late:"Submitted late",Evaluated:"Evaluated"}[st]||st}</span></div>
+  ${t.det?`<details class="dt"><summary>📖 View full project brief</summary>${t.det}</details>`:""}${s?`<div class="done">📄 <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.file)}</a> · ${new Date(s.at).toLocaleString()}${s.video?` · <a href="${esc(s.video)}" target="_blank" rel="noopener">Video</a>`:""}${resBox(t,s)}${locked?`<br><span class="m">🔒 Submission is final and cannot be edited. Ask your guide if a change is needed.</span>`:`<br><span class="m">🔓 Re-submission allowed by your guide.</span>`}</div>`:""}
+  ${locked?"":`<label class="dz ${f?"has":""}" data-id="${t.id}"><input type="file" accept=".pdf,application/pdf" data-id="${t.id}">${f?`📎 ${esc(f.name)} <span class="m">(${(f.size/1048576).toFixed(1)} MB)</span>`:`⬆️ Drop your <b>PDF</b> here or tap to browse`}</label>
+  ${t.id==="p3"||t.vid?`<label>${t.id==="p3"?"5-minute class video (optional)":"Video (optional)"}</label><input type="file" id="v_${t.id}" accept="video/*">`:""}
+  <div class="act"><button class="btn" data-up="${t.id}" ${f&&!busy[t.id]?"":"disabled"}>${busy[t.id]?"Uploading…":confirmId===t.id?"Yes, submit (final)":s?"Re-submit":"Submit"}</button><span class="m" id="r_${t.id}"></span></div>`}</div>`}).join("")||`<div class="msg">Nothing here.</div>`;
+ document.querySelectorAll(".dz").forEach(z=>{const id=z.dataset.id,inp=z.querySelector("input");
+  inp.onchange=()=>pick(id,inp.files[0]);
+  z.ondragover=e=>{e.preventDefault();z.classList.add("over")};z.ondragleave=()=>z.classList.remove("over");
+  z.ondrop=e=>{e.preventDefault();z.classList.remove("over");pick(id,e.dataTransfer.files[0])}});
+ document.querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>upload(b.dataset.up));
+}
+function pick(id,f){if(!f)return;if(!(f.type==="application/pdf"||/\.pdf$/i.test(f.name))){toast("Only PDF files are accepted. Please convert to PDF.");return}
+ if(f.size>20*1048576){toast("File is over 20 MB.");return}sel[id]=f;confirmId=null;renderStu()}
+async function upload(id){
+ const t=T.find(x=>x.id===id),f=sel[id];
+ if(!detOk()){toast("Please fill and save My details (name, admission number, batch, year) first");window.scrollTo({top:0,behavior:"smooth"});return}
+ if(confirmId!==id){confirmId=id;renderStu();toast("Tap again to confirm. You cannot edit after submitting.");return}
+ confirmId=null;
+ if(!assets){toast("Upload is not enabled for your account. Ask the admin for access.");return}
+ busy[id]=1;renderStu();
+ try{
+  const u=await assets.upload(f);let vid=null;const vf=$("v_"+id)&&$("v_"+id).files[0];if(vf)vid=await assets.upload(vf);
+  const cur=(await db.collection("submissions").doc(uid).get()).data()||{};const tasks=JSON.parse(JSON.stringify(cur.tasks||{})),old=tasks[id]||{};
+  tasks[id]={...old,file:f.name,url:u.url,aid:u.id,video:vid?vid.url:(old.video||null),at:new Date().toISOString(),late:days(t)<0,unlocked:false,marks:null,grade:null,fb:"",evAt:null,evBy:null};
+  await db.collection("submissions").doc(uid).set({name:myName,tasks,batch:cur.batch||null,adm:cur.adm||null,year:cur.year||null});
+  delete sel[id];toast(days(t)<0?"Submitted (marked Late)":"Submitted ✓")
+ }catch(e){toast("Failed: "+(e.message||e.code||e))}
+ delete busy[id];renderStu();
+}
+function rows(){const r=[];Object.entries(all).forEach(([u,d])=>Object.entries(d.tasks||{}).forEach(([tid,s])=>{const t=T.find(x=>x.id===tid);if(t)r.push({u,d,t,s})}));return r.sort((a,b)=>b.s.at.localeCompare(a.s.at))}
+function renderAdm(){
+ const R=rows(),ev=x=>x.s.marks!=null||x.s.grade==="U";
+ $("a1").textContent=R.length;$("a2").textContent=R.filter(x=>!ev(x)).length;$("a3").textContent=R.filter(x=>x.s.late).length;$("a4").textContent=Object.keys(all).length;
+ const q=$("q").value.toLowerCase(),fl=$("fl").value;
+ const V=R.filter(x=>(x.d.name||"").toLowerCase().includes(q)&&(fl==="all"||(fl==="todo"&&!ev(x))||(fl==="done"&&ev(x))||(fl==="late"&&x.s.late)));
+ $("tb").innerHTML="<tr><th>Student</th><th>Task</th><th>Submitted</th><th>Status</th><th>Marks</th><th></th></tr>"+(V.map((x,i)=>`<tr><td>${esc(x.d.name)}</td><td>${x.t.k}</td><td>${new Date(x.s.at).toLocaleDateString()}</td><td class="s-${status(x.t,x.s)}">${status(x.t,x.s)}</td><td>${x.s.grade==="U"?"U":x.s.marks!=null?x.s.marks+"/"+x.t.max:"–"}</td><td><button class="gh" data-i="${i}">Review</button></td></tr>`).join("")||"<tr><td>No submissions found</td></tr>");
+ $("tb").querySelectorAll("button[data-i]").forEach(b=>b.onclick=()=>openRev(V[+b.dataset.i]));
+}
+$("ex").onclick=async()=>{try{const d=await claude.use("downloads");if(!d){toast("Download not available");return}const c=[["Student","Admission No","Batch","Year","Task","Submitted","Status","Marks","Max","Grade","Remarks","Evaluated on"]].concat(rows().map(x=>[x.d.name,x.d.adm||"",x.d.batch||"",x.d.year||"",x.t.k,x.s.at,status(x.t,x.s),x.s.marks!=null?x.s.marks:"",x.t.max,x.s.grade||"",x.s.fb||"",x.s.evAt||""]));await d.save({filename:"zahrawi-submissions.csv",data:c.map(r=>r.map(v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"').join(",")).join("\n")})}catch(e){toast("Export cancelled")}};
+let RV=[],openS={};
+function renderAdm(){
+ const R=rows(),ev=x=>x.s.marks!=null||x.s.grade==="U";
+ $("a1").textContent=R.length;$("a2").textContent=R.filter(x=>!ev(x)).length;$("a3").textContent=R.filter(x=>x.s.late).length;$("a4").textContent=Object.keys(all).length;
+ const q=$("q").value.toLowerCase(),fl=$("fl").value;RV=[];
+ const H=Object.entries(all).filter(([u,d])=>(d.name||"").toLowerCase().includes(q)).map(([u,d])=>{
+  const tk=d.tasks||{},ar=T.filter(t=>tk[t.id]).map(t=>({u,d,t,s:tk[t.id]}));
+  if((fl==="todo"&&!ar.some(x=>!ev(x)))||(fl==="done"&&!ar.some(ev))||(fl==="late"&&!ar.some(x=>x.s.late)))return"";
+  const mk=ar.reduce((a,x)=>a+(x.s.marks!=null?+x.s.marks:0),0),ne=ar.filter(ev).length;
+  const tr=T.map(t=>{const s=tk[t.id];if(!s)return `<tr><td>${t.k}</td><td colspan="6" class="m">Not submitted</td><td></td></tr>`;RV.push({u,d,t,s});
+   return `<tr><td>${t.k}</td><td>${new Date(s.at).toLocaleDateString()}</td><td class="s-${status(t,s)}">${{Evaluated:"✅ Evaluated",U:"⚠️ U grade",Late:"⏰ Late",Submitted:"📥 Submitted"}[status(t,s)]||status(t,s)}</td><td>${s.marks!=null?s.marks+"/"+t.max:"–"}</td><td><b>${s.grade||"–"}</b></td><td style="white-space:normal;min-width:180px">${esc(s.fb||"–")}</td><td class="m">${s.evAt?new Date(s.evAt).toLocaleDateString():"–"}</td><td><button class="gh" data-r="${RV.length-1}">${s.marks!=null||s.grade==="U"?"✏️ Edit":"Review"}</button></td></tr>`}).join("");
+  return `<details class="dt" data-u="${u}" ${openS[u]?"open":""}><summary>👤 ${esc(d.name||"Student")} <span class="m" style="font-weight:500">· ${ar.length}/${T.length} submitted · ${ne} evaluated · Marks ${mk}/${allMax()} (${Math.round(mk/allMax()*100)}%)</span></summary><div class="scroll" style="margin-top:8px"><table><tr><th>Task</th><th>Submitted</th><th>Status</th><th>Marks</th><th>Grade</th><th>Remarks</th><th>Evaluated on</th><th></th></tr>${tr}</table></div></details>`}).join("");
+ $("tb").innerHTML=H||'<div class="msg">No students found.</div>';
+ $("tb").querySelectorAll("details").forEach(d=>d.ontoggle=()=>{openS[d.dataset.u]=d.open});
+ $("tb").querySelectorAll("button[data-r]").forEach(b=>b.onclick=()=>openRev(RV[+b.dataset.r]));
+}
+$("q").oninput=renderAdm;$("fl").onchange=renderAdm;$("bf").onchange=renderAdm;
+const secH=(t,i,a)=>(i===0||a[i-1].type!==t.type)?`<tr><td colspan="8" style="background:var(--card2);font-weight:700">${t.type==="p"?"📁 Projects ("+cnt("p")+")":"📝 Assignments ("+cnt("a")+")"}</td></tr>`:"";
+let SF={};const SFL=[["all","All"],["p","Projects"],["a","Assignments"],["todo","To evaluate"],["done","Evaluated"],["late","Late"],["none","Not submitted"]];
+function renderAdm(){
+ const R=rows(),ev=x=>x.s.marks!=null||x.s.grade==="U";
+ $("a1").textContent=R.length;$("a2").textContent=R.filter(x=>!ev(x)).length;$("a3").textContent=R.filter(x=>x.s.late).length;$("a4").textContent=Object.keys(all).length;
+ const q=$("q").value.toLowerCase(),fl=$("fl").value;RV=[];
+ const BS=[...new Set(Object.values(all).map(d=>d.batch).filter(Boolean))].sort(),bsel=$("bf"),cur0=bsel.value,sig=BS.join("|");
+ if(bsel.dataset.sig!==sig){bsel.dataset.sig=sig;bsel.innerHTML='<option value="all">All batches</option>'+BS.map(b=>`<option value="${esc(b)}">${esc(b)}</option>`).join("")+'<option value="__none">No batch</option>';bsel.value=BS.includes(cur0)||cur0==="__none"?cur0:"all"}
+ $("bl").innerHTML=BS.map(b=>`<option value="${esc(b)}">`).join("");
+ const bf=bsel.value,bm=d=>bf==="all"||(bf==="__none"?!d.batch:d.batch===bf),R2=R.filter(x=>bm(x.d));
+ $("a1").textContent=R2.length;$("a2").textContent=R2.filter(x=>!ev(x)).length;$("a3").textContent=R2.filter(x=>x.s.late).length;$("a4").textContent=Object.values(all).filter(bm).length;
+ const IC={Evaluated:"✅ Evaluated",U:"⚠️ U grade",Late:"⏰ Late",Submitted:"📥 Submitted"};
+ const H=Object.entries(all).filter(([u,d])=>(d.name||"").toLowerCase().includes(q)||(d.adm||"").toLowerCase().includes(q)).map(([u,d])=>{
+  const tk=d.tasks||{},ar=T.filter(t=>tk[t.id]).map(t=>({s:tk[t.id]}));if(!bm(d))return"";
+  if((fl==="todo"&&!ar.some(x=>!ev(x)))||(fl==="done"&&!ar.some(ev))||(fl==="late"&&!ar.some(x=>x.s.late)))return"";
+  const mk=ar.reduce((a,x)=>a+(x.s.marks!=null?+x.s.marks:0),0),ne=ar.filter(ev).length,td=ar.length-ne,lt=ar.filter(x=>x.s.late).length,f=SF[u]||"all";
+  const show=t=>{const s=tk[t.id];return f==="all"||f===t.type||(f==="none"&&!s)||(!!s&&((f==="todo"&&!ev({s}))||(f==="done"&&ev({s}))||(f==="late"&&s.late)))};
+  const tr=T.filter(show).map((t,i,arr)=>secH(t,i,arr)+((t)=>{const s=tk[t.id];if(!s)return `<tr><td>${t.k}</td><td colspan="6" class="m">Not submitted</td><td></td></tr>`;RV.push({u,d,t,s});const e=s.marks!=null||s.grade==="U",st=status(t,s);
+   return `<tr><td>${t.k}</td><td>${new Date(s.at).toLocaleDateString()}</td><td class="s-${st}">${IC[st]||st}</td><td>${s.marks!=null?s.marks+"/"+t.max:"–"}</td><td><b>${s.grade||"–"}</b></td><td style="white-space:normal;min-width:180px">${esc(s.fb||"–")}</td><td class="m">${s.evAt?new Date(s.evAt).toLocaleDateString():"–"}</td><td><button class="gh" data-r="${RV.length-1}">${e?"✏️ Edit":"Review"}</button></td></tr>`})(t)).join("")||'<tr><td colspan="8" class="m">No tasks match this filter</td></tr>';
+  const ch=SFL.map(c=>`<button data-u="${esc(u)}" data-f="${c[0]}" class="${f===c[0]?"on":""}">${c[1]}</button>`).join("");
+  return `<details class="card" data-u="${esc(u)}" ${openS[u]?"open":""}><summary style="cursor:pointer;list-style:none"><div class="hd"><div class="ic">${esc((d.name||"S")[0].toUpperCase())}</div><div style="min-width:0;flex:1"><div class="t">${esc(d.name||"Student")}</div><div class="meta">${d.batch?`<span class="pill" style="color:var(--bl);border-color:var(--bl)">${esc(d.batch)}</span>`:`<span class="pill warn">No batch</span>`}${d.adm?`<span class="pill">🆔 ${esc(d.adm)}</span>`:`<span class="pill warn">No adm. no.</span>`}${d.year?`<span class="pill">📅 ${esc(d.year)}</span>`:""}<span class="pill">${ar.length}/${T.length} submitted</span><span class="pill ok">${ne} evaluated</span>${td?`<span class="pill warn">${td} to evaluate</span>`:""}${lt?`<span class="pill bad">${lt} late</span>`:""}<span class="pill">Marks ${mk}/${allMax()} (${Math.round(mk/allMax()*100)}%)</span></div></div><span class="m">▾</span></div><div class="bar" style="margin:10px 0 0"><i style="width:${ar.length/T.length*100}%"></i></div></summary><div class="act" style="margin-top:12px"><label style="margin:0">Name</label><input type="text" id="ni_${esc(u)}" value="${esc(d.name||"")}" style="max-width:200px"><label style="margin:0">Admission no.</label><input type="text" id="ai_${esc(u)}" value="${esc(d.adm||"")}" placeholder="e.g. ZQ2025-014" style="max-width:180px"><label style="margin:0">Batch no.</label><input type="text" list="bl" id="bi_${esc(u)}" value="${esc(d.batch||"")}" placeholder="e.g. Batch 2025" style="max-width:220px"><label style="margin:0">Year</label><input type="text" id="yi_${esc(u)}" value="${esc(d.year||"")}" placeholder="2026" style="max-width:90px"><button class="gh" data-bs="${esc(u)}">Save details</button></div><div class="chips" style="margin-top:12px">${ch}</div><div class="scroll"><table><tr><th>Task</th><th>Submitted</th><th>Status</th><th>Marks</th><th>Grade</th><th>Remarks</th><th>Evaluated on</th><th></th></tr>${tr}</table></div></details>`}).join("");
+ $("tb").innerHTML=H||'<div class="msg">No students found.</div>';
+ $("tb").querySelectorAll("details").forEach(d=>d.ontoggle=()=>{openS[d.dataset.u]=d.open});
+ $("tb").querySelectorAll("[data-bs]").forEach(b=>b.onclick=async()=>{const u=b.dataset.bs,val=$("bi_"+u).value.trim(),ad=$("ai_"+u).value.trim(),nm=$("ni_"+u).value.trim(),yr=$("yi_"+u).value.trim();try{const ref=db.collection("submissions").doc(u),d=(await ref.get()).data()||{};await ref.set({name:nm||d.name||"Student",year:yr||null,tasks:JSON.parse(JSON.stringify(d.tasks||{})),batch:val||null,adm:ad||null});all[u]=(await ref.get()).data();openS[u]=true;renderAdm();toast("Details saved ✓")}catch(e){toast("Failed: "+(e.message||e.code))}});
+ $("tb").querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{SF[b.dataset.u]=b.dataset.f;openS[b.dataset.u]=true;renderAdm()});
+ $("tb").querySelectorAll("button[data-r]").forEach(b=>b.onclick=()=>openRev(RV[+b.dataset.r]));
+}
+function dueTxt(t,s){const dd=(a,b)=>{const x=new Date(a),y=new Date(b);x.setHours(0,0,0,0);y.setHours(0,0,0,0);return Math.round((x-y)/864e5)},dl=new Date(t.d+"T00:00:00");
+ if(!s){const d=dd(dl,new Date());return d<0?`<span class="pill bad">⏰ Overdue by ${-d} day${-d>1?"s":""}</span>`:d===0?'<span class="pill warn">⏳ Due today</span>':`<span class="pill ${d<=7?"warn":"ok"}">⏳ ${d} day${d>1?"s":""} left</span>`}
+ const d=dd(dl,s.at);return d<0?`<span class="pill bad">Submitted ${-d} day${-d>1?"s":""} late</span>`:d===0?'<span class="pill ok">Submitted on the due date</span>':`<span class="pill ok">Submitted ${d} day${d>1?"s":""} early</span>`}
+const resBox=(t,s)=>{const ev=s.marks!=null||s.grade==="U";
+ if(!ev)return `<div class="res wait">⏳ Awaiting evaluation by <b>${esc(t.g)}</b> (guide)</div>`;
+ const u=s.grade==="U",pc=u?0:Math.round(s.marks/t.max*100);
+ return `<div class="res"><div class="rs"><div><span class="m">Grade</span><b class="big">${s.grade||"–"}</b></div></div><div class="m">✅ Evaluated by <b>${esc(s.evBy&&s.evBy!=="Student"?s.evBy:t.g)}</b>${s.evAt?" · "+new Date(s.evAt).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}):""}</div>${u?'<div class="m" style="color:var(--bad)">Grade U: plagiarism found.</div>':""}${s.fb?`<div class="rm">💬 <b>Remarks:</b> ${esc(s.fb)}</div>`:""}</div>`};
+let myDoc={};
+const detOk=()=>!!(myDoc.name&&myDoc.name!=="Student"&&myDoc.adm&&myDoc.batch&&myDoc.year);
+function fillDet(){if(["dn","da","dbt","dy"].includes((document.activeElement||{}).id))return;$("dn").value=myDoc.name&&myDoc.name!=="Student"?myDoc.name:(myName!=="Student"?myName:"");$("da").value=myDoc.adm||"";$("dbt").value=myDoc.batch||"";$("dy").value=myDoc.year||"";$("dst").textContent=detOk()?"✅ Saved":"⚠️ Please fill all four and save"}
+$("dsv").onclick=async()=>{const n=$("dn").value.trim(),a=$("da").value.trim(),b=$("dbt").value.trim(),y=$("dy").value.trim();
+ if(!n||!a||!b||!y){toast("Please fill name, admission number, batch number and year");return}
+ if(!db||!uid){toast("Please sign in to claude.ai first");return}
+ try{const ref=db.collection("submissions").doc(uid),d=(await ref.get()).data()||{};await ref.set({name:n,adm:a,batch:b,year:y,tasks:JSON.parse(JSON.stringify(d.tasks||{}))});myName=n;$("who").textContent=n;$("av").textContent=n[0].toUpperCase();toast("Details saved ✓")}catch(e){toast("Failed: "+(e.message||e.code))}};
+let aa=false;
+async function autoAssign(){if(aa||!isAdmin||!db)return;const ids=Object.keys(all),need=ids.filter(u=>!all[u].adm||!all[u].batch||!all[u].year);if(!need.length)return;aa=true;
+ try{const first=d=>Object.values(d.tasks||{}).map(s=>s.at).filter(Boolean).sort()[0]||"",mx={};
+  ids.forEach(u=>{const m=/^ZQ(\d{4})-(\d+)$/.exec(all[u].adm||"");if(m)mx[m[1]]=Math.max(mx[m[1]]||0,+m[2])});
+  need.sort((a,b)=>first(all[a]).localeCompare(first(all[b])));
+  for(const u of need){const d=all[u],y=(first(d)||new Date().toISOString()).slice(0,4);let adm=d.adm;if(!adm){mx[y]=(mx[y]||0)+1;adm="ZQ"+y+"-"+String(mx[y]).padStart(3,"0")}
+   const ref=db.collection("submissions").doc(u),cur=(await ref.get()).data()||{};
+   await ref.set({name:cur.name||"Student",tasks:JSON.parse(JSON.stringify(cur.tasks||{})),batch:cur.batch||d.batch||"Batch "+y,adm:cur.adm||adm,year:cur.year||y})}
+ }catch(e){}
+ aa=false}
+async function patchTask(u,tid,patch){const ref=db.collection("submissions").doc(u);const d=(await ref.get()).data()||{};const tasks=JSON.parse(JSON.stringify(d.tasks||{}));if(!tasks[tid])throw new Error("Submission not found");tasks[tid]=Object.assign({},tasks[tid],patch);await ref.set({name:d.name||"Student",tasks,batch:d.batch||null,adm:d.adm||null,year:d.year||null});const c=(await ref.get()).data()||{};return{doc:c,saved:(c.tasks||{})[tid]||{}}}
+function openRev(x){const v=$("rev"),mx=x.t.max,s0={...x.s};v.classList.remove("hide");let clr=false;
+ const ok=()=>s0.marks!=null||s0.grade==="U";
+ const sug=m=>{const p=m/mx*100;return p>=90?"A+":p>=80?"A":p>=70?"B":p>=60?"C":"D"};
+ const CH=["Excellent work","Good effort","Needs more detail","Add personal examples","Over word limit","Please re-submit"];
+ const ban=()=>ok()?`<span class="pill ok">✅ Evaluated${s0.evAt?" · "+new Date(s0.evAt).toLocaleString():""}</span>`:`<span class="pill warn">⏳ Not evaluated yet</span>`;
+ v.innerHTML=`<div class="hd"><div><div class="t">${esc(x.d.name)} · ${x.t.k}</div><div class="m">${esc(x.t.n)} · Guide: ${x.t.g} · Submitted ${new Date(s0.at).toLocaleString()}${s0.late?" · Late":""}</div><div class="meta" id="bn">${ban()}</div></div><button class="gh" id="cl" style="margin-left:auto">✕ Close</button></div>
+ <div class="act"><a class="btn" href="${esc(s0.url)}" target="_blank" rel="noopener">📄 Open PDF</a>${s0.video?`<a class="gh" href="${esc(s0.video)}" target="_blank" rel="noopener">🎥 Video</a>`:""}</div>
+ <div class="grid2"><div><label>Marks (out of ${mx})</label><input type="number" id="mk" min="0" max="${mx}" step="0.5" value="${s0.marks!=null?s0.marks:""}"></div><div><label>Grade</label><select id="gr">${["","A+","A","B","C","D","U"].map(g=>`<option value="${g}" ${(s0.grade||"")===g?"selected":""}>${g===""?"— select —":g==="U"?"U (plagiarism, marks 0)":g}</option>`).join("")}</select></div></div>
+ <div class="act"><button class="gh" id="sg">✨ Suggest grade from marks</button><span class="m" id="hint">Suggestion only (90/80/70/60% cut-offs). You can change it.</span></div>
+ <label>Remarks</label><div class="chips" style="margin:0 0 6px">${CH.map((c,i)=>`<button data-c="${i}">${c}</button>`).join("")}</div>
+ <textarea id="fb" rows="3" placeholder="Write remarks for the student…">${esc(s0.fb||"")}</textarea>
+ <div class="act"><button class="btn" id="sv">💾 Save evaluation</button><button class="gh" id="sn">💾 Save &amp; next task</button><button class="gh" id="ul">🔓 Allow re-submission</button>${ok()?'<button class="gh" id="ce">🗑 Clear evaluation</button>':""}<span class="m" id="sm"></span></div>`;
+ const mk=$("mk"),gr=$("gr"),fb=$("fb");
+ const syncU=()=>{const u=gr.value==="U";if(u)mk.value=0;mk.disabled=u;$("sg").disabled=u};syncU();
+ gr.onchange=syncU;
+ $("sg").onclick=()=>{if(mk.value===""){toast("Enter marks first");return}gr.value=sug(+mk.value);toast("Suggested grade: "+gr.value)};
+ v.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const c=CH[+b.dataset.c];fb.value=fb.value.trim()?fb.value.trim()+". "+c:c});
+ $("cl").onclick=()=>v.classList.add("hide");
+ $("sn").onclick=async()=>{if(!await $("sv").onclick())return;const i=RV.findIndex(r=>r.u===x.u&&r.t.id===x.t.id);const n=RV.slice(i+1).concat(RV.slice(0,Math.max(i,0))).find(r=>r.u===x.u&&r.s.marks==null&&r.s.grade!=="U");if(n)openRev(n);else toast("All submitted tasks of "+x.d.name+" are evaluated ✓")};
+ $("sv").onclick=async()=>{const g=gr.value,u=g==="U",m=mk.value;
+  if(!u&&m===""){toast("Enter marks (or select grade U)");return}
+  if(!u&&(+m<0||+m>mx)){toast("Marks must be between 0 and "+mx);return}
+  if(!u&&!g){toast("Select a grade (or use Suggest grade)");return}
+  try{const mv=u?0:+m,r=await patchTask(x.u,x.t.id,{grade:g,marks:mv,fb:fb.value.trim(),evAt:new Date().toISOString(),evBy:myName}),s=r.saved;
+   if(s.marks!==mv||s.grade!==g)throw new Error("Save not confirmed, please try again");Object.assign(s0,s);all[x.u]=r.doc;renderAdm();
+   v.classList.add("hide");toast("✅ Evaluated & saved · "+x.d.name+" · "+x.t.k+" · "+(u?"U":m+"/"+mx)+" · "+g);return true}catch(e){toast("Failed: "+(e.message||e.code))}};
+ $("ul").onclick=async()=>{try{const r=await patchTask(x.u,x.t.id,{unlocked:true});all[x.u]=r.doc;renderAdm();toast("Student can re-submit now")}catch(e){toast("Failed: "+(e.message||e.code))}};
+ if($("ce"))$("ce").onclick=async()=>{if(!clr){clr=true;$("ce").textContent="Tap again to confirm";return}
+  try{const r=await patchTask(x.u,x.t.id,{marks:null,grade:null,fb:"",evAt:null,evBy:null});all[x.u]=r.doc;renderAdm();toast("Evaluation cleared");v.classList.add("hide")}catch(e){toast("Failed: "+(e.message||e.code))}};
+ v.scrollIntoView({behavior:"smooth"})}
+function openRevOld(x){const v=$("rev");v.classList.remove("hide");
+ v.innerHTML=`<div class="t">${esc(x.d.name)} · ${x.t.k}</div><div class="m">${esc(x.t.n)} · Guide: ${x.t.g}</div>
+ <div class="act"><a class="btn" href="${esc(x.s.url)}" target="_blank" rel="noopener">Open PDF</a>${x.s.video?`<a class="gh" href="${esc(x.s.video)}" target="_blank" rel="noopener">Video</a>`:""}</div>
+ <div class="grid2"><div><label>Marks (max ${x.t.max})</label><input type="number" id="mk" min="0" max="${x.t.max}" value="${x.s.marks!=null?x.s.marks:""}"></div><div><label>Grade</label><select id="gr">${["","A+","A","B","C","D","U"].map(g=>`<option value="${g}" ${(x.s.grade||"")===g?"selected":""}>${g===""?"— select —":g==="U"?"U (plagiarism)":g}</option>`).join("")}</select></div></div>
+ <label>Feedback</label><textarea id="fb" rows="3">${esc(x.s.fb||"")}</textarea>
+ <div class="act"><button class="btn" id="sv">Save evaluation</button><button class="gh" id="ul">Allow re-submission</button></div>`;
+ $("sv").onclick=async()=>{try{const cur=(await db.collection("submissions").doc(x.u).get()).data();const s=cur.tasks[x.t.id],g=$("gr").value,u=g==="U",m=$("mk").value;
+  s.grade=g||null;s.marks=u?0:(m===""?null:Math.min(+m,x.t.max));s.fb=$("fb").value.trim();
+  await db.collection("submissions").doc(x.u).set(cur);toast("Saved ✓");v.classList.add("hide")}catch(e){toast("Failed: "+(e.message||e.code))}};
+ $("ul").onclick=async()=>{try{const cur=(await db.collection("submissions").doc(x.u).get()).data();cur.tasks[x.t.id].unlocked=true;await db.collection("submissions").doc(x.u).set(cur);toast("Student can re-submit now");v.classList.add("hide")}catch(e){toast("Failed: "+(e.message||e.code))}};
+ v.scrollIntoView({behavior:"smooth"})}
+const grd=(m,mx)=>{const p=m/mx*100;return p>=90?"A+":p>=80?"A":p>=70?"B":p>=60?"C":"D"};
+function renderEv(){const L=$("evl");if(!L||!isAdmin)return;if(L.contains(document.activeElement))return;
+ const q=($("eq").value||"").toLowerCase(),f=$("ef").value;
+ const R=rows().filter(x=>{const e=x.s.marks!=null||x.s.grade==="U";return((x.d.name||"").toLowerCase().includes(q)||(x.d.adm||"").toLowerCase().includes(q))&&(f==="all"||(f==="todo"&&!e)||(f==="done"&&e))});
+ L.innerHTML=R.map((x,i)=>{const t=x.t,s=x.s,d=x.d,e=s.marks!=null||s.grade==="U",u=s.grade==="U";
+  return `<div class="card" data-i="${i}"><div class="hd"><div class="ic ${t.type}">${t.no}</div><div style="min-width:0"><div class="t">${esc(d.name||"Student")} <span class="m">· ${esc(d.adm||"")}${d.batch?" · "+esc(d.batch):""}</span></div><div class="m">${t.k} · ${esc(t.n)}</div>
+  <div class="meta"><span class="pill">Evaluator: ${esc(t.g)}</span>${e?`<span class="pill ok">✅ Evaluated by ${esc(s.evBy||t.g)}${s.evAt?" · "+new Date(s.evAt).toLocaleDateString():""}</span>`:'<span class="pill warn">⏳ Not evaluated</span>'}${s.late?'<span class="pill bad">Late</span>':""}<span class="pill">Submitted ${new Date(s.at).toLocaleDateString()}</span></div></div></div>
+  <div class="act"><a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">📄 Open PDF</a>${s.video?`<a class="gh" href="${esc(s.video)}" target="_blank" rel="noopener">🎥 Video</a>`:""}</div>
+  <div class="grid2"><div><label>Marks (out of ${t.max})</label><input type="number" class="em" min="0" max="${t.max}" step="0.5" value="${s.marks!=null&&!u?s.marks:""}" ${u?"disabled":""}></div><div><label>Grade (automatic)</label><div class="big eg" style="padding-top:4px">${u?"U":s.marks!=null?grd(s.marks,t.max):"–"}</div></div></div>
+  <label class="ck" style="margin-top:8px"><input type="checkbox" class="eu" ${u?"checked":""}> U grade (plagiarism, marks 0)</label>
+  <label>Remarks</label><textarea class="er" rows="2">${esc(s.fb||"")}</textarea>
+  <div class="act"><button class="btn es">${e?"Update":"Submit"} evaluation</button></div></div>`}).join("")||'<div class="msg">Nothing here.</div>';
+ L.querySelectorAll(".card").forEach(c=>{const x=R[+c.dataset.i],m=c.querySelector(".em"),g=c.querySelector(".eg"),uc=c.querySelector(".eu");
+  const sync=()=>{if(uc.checked){m.value=0;m.disabled=true;g.textContent="U"}else{m.disabled=false;g.textContent=m.value===""?"–":grd(+m.value,x.t.max)}};
+  m.oninput=sync;uc.onchange=sync;
+  c.querySelector(".es").onclick=async()=>{const u=uc.checked,v=m.value;if(!u&&v===""){toast("Enter marks");return}if(!u&&(+v<0||+v>x.t.max)){toast("Marks must be between 0 and "+x.t.max);return}
+   const g2=u?"U":grd(+v,x.t.max),mv=u?0:+v;
+   try{const r=await patchTask(x.u,x.t.id,{grade:g2,marks:mv,fb:c.querySelector(".er").value.trim(),evAt:new Date().toISOString(),evBy:myName});all[x.u]=r.doc;if(document.activeElement)document.activeElement.blur();toast("✅ Saved · "+(x.d.name||"")+" · "+x.t.k+" · "+(u?"U":mv+"/"+x.t.max)+" · "+g2);renderEv();renderAdm()}catch(e){toast("Failed: "+(e.message||e.code))}}})}
+$("eq").oninput=renderEv;$("ef").onchange=renderEv;
+function renderCus(){const L=T.filter(t=>t.custom);$("cl_list").innerHTML=L.length?'<label style="margin-top:14px">Added by admin</label>'+L.map(t=>`<div class="done" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span><b>${t.k}</b> · ${esc(t.n)} · due ${fmt(t)} · ${t.max} marks</span><button class="gh" style="margin-left:auto" data-del="${t.id}">🗑 Delete</button></div>`).join(""):"";
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Tap again to confirm";return}try{await db.collection("tasks").doc(b.dataset.del).delete();toast("Deleted")}catch(e){toast("Failed: "+(e.message||e.code))}})}
+$("nadd").onclick=async()=>{const n=$("nn").value.trim(),d=$("nd").value,m=+$("nm").value;
+ if(!n){toast("Enter a title");return}if(!d){toast("Choose a due date");return}if(!(m>0)){toast("Enter max marks");return}
+ try{const id="x"+Date.now().toString(36);await db.collection("tasks").doc(id).set({id,type:$("nt").value,n,g:$("ng").value.trim(),d,max:m,b:$("nb").value.trim(),sh:{g:$("tk_g").checked,d:$("tk_d").checked,m:$("tk_m").checked,b:$("tk_b").checked},vid:$("tk_v").checked,at:new Date().toISOString()});
+  ["nn","ng","nd","nb"].forEach(i=>$(i).value="");toast("Added ✓ Students can see it now")}catch(e){toast("Failed: "+(e.message||e.code))}};
+(async()=>{
+ renderStu();$("stu").classList.remove("hide");showTab(false);
+ try{
+  user=await claude.use("user");db=await claude.use("db");assets=await claude.use("assets");
+  if(!db||!user){$("note").textContent="Please open this page while signed in to claude.ai to submit work.";return}
+  uid=await user.id();isAdmin=user.canEdit();
+  db.collection("tasks").onSnapshot(q=>{CUS=q.docs.map(d=>d.data()).filter(x=>x&&x.id&&x.n&&x.d);rebuildT();renderStu();renderCus();if(isAdmin){renderAdm();renderEv()}},()=>{});
+  try{const me=await user.me();if(me&&me.name){myName=me.name;$("who").textContent=me.name;$("av").textContent=me.name[0].toUpperCase()}}catch(e){}
+  const tm=setTimeout(()=>{$("note").textContent="Taking long to load. Check your connection."},10000);
+  db.collection("submissions").doc(uid).onSnapshot(s=>{clearTimeout(tm);$("note").classList.add("hide");const d=s.data();myDoc=d||{};if(myDoc.name&&myDoc.name!=="Student"){myName=myDoc.name;$("who").textContent=myName}mine=(d||{}).tasks||{};fillDet();renderStu()},e=>{$("note").classList.remove("hide");$("note").textContent="Could not load: "+e.message});
+  if(isAdmin){$("tA").classList.remove("hide");$("tE").classList.remove("hide");db.collection("submissions").onSnapshot(q=>{all={};q.docs.forEach(d=>all[d.id]=d.data());renderAdm();renderEv();autoAssign()},()=>{})}
+ }catch(e){$("note").textContent="Could not start: "+(e.message||e)}
+})();
+</script></body></html>

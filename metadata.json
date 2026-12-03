@@ -1,0 +1,6 @@
+{
+  "name": "Zahrawi Submission Portal",
+  "description": "Assignment and project submission, evaluation, and cohort tracking portal for the Zahrawi Teacher Development Programme (2025–2028).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
